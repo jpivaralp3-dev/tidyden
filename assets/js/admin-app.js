@@ -54,7 +54,7 @@
     document.body.className = 'auth-body';
     document.title = title + ' · Panel';
     root.innerHTML = `<div class="auth-bg"><span></span><span></span></div>
-      <main class="auth-card"><div class="auth-logo">${esc(S.store_name)}</div><h1>${esc(title)}</h1>${html}</main>`;
+      <main class="auth-card"><div class="auth-logo"><img class="logo-img" src="../assets/img/logo-180.png" alt="" width="44" height="44">${esc(S.store_name)}</div><h1>${esc(title)}</h1>${html}</main>`;
     strengthMeter(root);
     $$('.eye', root).forEach(b => b.addEventListener('click', () => { const i = b.previousElementSibling; i.type = i.type === 'password' ? 'text' : 'password'; }));
     $$('[data-go]', root).forEach(a => a.addEventListener('click', e => { e.preventDefault(); ({ login: showLogin, forgot: showForgot, register: showRegister })[a.dataset.go](); }));
@@ -204,7 +204,7 @@
     const nav = [['products', 'Productos', 'M3 7h18M3 12h18M3 17h18'], ['new', 'Agregar producto', 'M12 5v14M5 12h14'], ['settings', 'Ajustes de la tienda', 'M12 15a3 3 0 100-6 3 3 0 000 6z']];
     root.innerHTML = `
       <aside class="side">
-        <div class="side-logo">${esc(S.store_name)}<small>Panel</small></div>
+        <div class="side-logo"><img class="logo-img" src="../assets/img/logo-180.png" alt="" width="42" height="42"><span>${esc(S.store_name)}<small>Panel</small></span></div>
         <nav>
           ${nav.map(([v, l, d]) => `<a href="#" data-view="${v}" class="${v === active ? 'on' : ''}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="${d}"/></svg>${l}</a>`).join('')}
           <a href="../" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3h7v7M10 14L21 3M21 14v7H3V3h7"/></svg>Ver mi tienda</a>
