@@ -14,7 +14,7 @@
 <script>try{var t=localStorage.getItem('td-theme');if(/^[a-z]{3,12}$/.test(t||''))document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
 </head>
 <body>
 
@@ -35,7 +35,7 @@
         <a href="#contacto">Contacto</a>
     </nav>
     <a class="btn small wa-link" target="_blank" rel="noopener">Escríbenos</a>
-    <button class="burger" aria-label="Menú"><i></i><i></i></button>
+    <button class="cart-btn" id="cart-open" aria-label="Abrir carrito"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 002 1.6h7.7a2 2 0 002-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg><span class="cart-count" id="cart-count" hidden>0</span></button>    <button class="burger" aria-label="Menú"><i></i><i></i></button>
 </header>
 
 <!-- Portada -->
@@ -135,7 +135,8 @@
             <span class="stock" id="m-stock"></span>
             <p id="m-desc"></p>
             <div class="m-actions">
-                <a class="btn magnetic" id="m-wa" target="_blank" rel="noopener">Lo quiero 💬</a>
+                <button class="btn magnetic" id="m-add">Agregar al carrito 🛒</button>
+                <a class="btn ghost" id="m-wa" target="_blank" rel="noopener">Preguntar 💬</a>
                 <button class="btn ghost" id="m-share">Compartir</button>
             </div>
         </div>
@@ -143,9 +144,27 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<!-- Carrito -->
+<div class="cart" id="cart" aria-hidden="true">
+    <div class="cart-bg" data-cart-close></div>
+    <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <header class="cart-head"><h2 id="cart-title">Tu carrito</h2><button class="cart-x" data-cart-close aria-label="Cerrar carrito">✕</button></header>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-empty" id="cart-empty"><span>🛒</span><p>Tu carrito está vacío.</p><button class="btn small" data-cart-close>Ver productos</button></div>
+        <footer class="cart-foot" id="cart-foot">
+            <div class="cart-total"><span>Total</span><b id="cart-total">Q 0.00</b></div>
+            <label class="cart-field">Tu nombre <small>(opcional)</small><input type="text" id="cart-name" maxlength="60" autocomplete="name"></label>
+            <label class="cart-field">Nota para el pedido <small>(opcional)</small><textarea id="cart-note" rows="2" maxlength="300" placeholder="Ej. entrega en zona 10, pago en efectivo…"></textarea></label>
+            <a class="btn cart-send" id="cart-send" target="_blank" rel="noopener">Enviar pedido por WhatsApp 💬</a>
+            <p class="cart-hint" id="cart-hint">Te confirmaremos disponibilidad y forma de entrega por WhatsApp.</p>
+            <button class="cart-clear" id="cart-clear">Vaciar carrito</button>
+        </footer>
+    </aside>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/js/config.js?v=5"></script>
-<script src="assets/js/common.js?v=5"></script>
-<script src="assets/js/store.js?v=5"></script>
+<script src="assets/js/config.js?v=6"></script>
+<script src="assets/js/common.js?v=6"></script>
+<script src="assets/js/store.js?v=6"></script>
 </body>
 </html>
