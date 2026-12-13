@@ -146,8 +146,8 @@ button:disabled{opacity:.6;cursor:wait}
 h3.sub{margin-top:10px;padding-top:22px;border-top:1px solid var(--line)}
 p.small{font-size:.85rem;margin:14px 0 4px}
 .theme-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:16px}
-.form label.theme-opt{display:block;margin:0;cursor:pointer;font-weight:400}
-.theme-opt input{position:absolute;opacity:0;pointer-events:none}
+.form label.theme-opt{position:relative;display:block;margin:0;cursor:pointer;font-weight:400}
+.theme-opt input{position:absolute;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none}
 .theme-card{display:block;height:100%;padding:8px 8px 12px;border:2px solid var(--line);border-radius:14px;background:var(--panel2);transition:border-color .2s,box-shadow .2s,transform .2s}
 .theme-opt:hover .theme-card{border-color:var(--muted);transform:translateY(-2px)}
 .theme-opt input:checked+.theme-card{border-color:var(--c1);box-shadow:0 0 0 3px color-mix(in srgb,var(--c1) 30%,transparent)}
