@@ -400,12 +400,40 @@
     ['hours', 'Horario', 'text', 120], ['color1', 'Color principal', 'color', 7], ['color2', 'Color secundario', 'color', 7],
   ];
 
+  // Tarjetas para elegir el estilo, con una vista previa en miniatura
+  function themeOptions() {
+    const cur = T.themeKey(S.theme);
+    return Object.entries(T.THEMES).map(([k, t]) => {
+      T.loadThemeFont(k);
+      const vars = `--pbg:${t.bg};--pcard:${t.card};--ptext:${t.text};--pline:${t.line};--pc1:${t.c1};--pc2:${t.c2};--pfont:${t.font};--pr:${t.r}`;
+      return `<label class="theme-opt"><input type="radio" name="theme" value="${k}" ${k === cur ? 'checked' : ''}>
+        <span class="theme-card">
+          <span class="tp tp-${k}" style="${esc(vars)}" aria-hidden="true">
+            <span class="tp-nav"><b>Tidy Den</b><i></i></span>
+            <span class="tp-h">Todo en un lugar</span>
+            <span class="tp-btn"></span>
+            <span class="tp-cards"><i></i><i></i><i></i></span>
+          </span>
+          <span class="theme-name">${esc(t.name)}${k === cur ? ' <em>· actual</em>' : ''}</span>
+          <span class="theme-desc">${esc(t.desc)}</span>
+        </span></label>`;
+    }).join('');
+  }
+
   function showSettings() {
     appView('Ajustes de la tienda', 'settings', `
       <form class="form card" id="sf"><h3>Tu tienda</h3><div class="settings-grid">
-        ${FIELDS.map(([k, l, t, m]) => `<label class="${t === 'textarea' ? 'full' : ''}">${esc(l)}
+        ${FIELDS.filter(f => f[2] !== 'color').map(([k, l, t, m]) => `<label class="${t === 'textarea' ? 'full' : ''}">${esc(l)}
           ${t === 'textarea' ? `<textarea name="${k}" rows="3" maxlength="${m}">${esc(S[k])}</textarea>` : `<input type="${t}" name="${k}" value="${esc(S[k])}" maxlength="${m}">`}</label>`).join('')}
-      </div><div class="form-actions"><button class="btn">Guardar ajustes</button></div></form>
+      </div>
+      <h3 class="sub">Estilo de la página <small>(cómo ven tu tienda los clientes)</small></h3>
+      <div class="theme-pick">${themeOptions()}</div>
+      <label class="check"><input type="checkbox" id="use-sug" checked> Usar los colores sugeridos al elegir un estilo</label>
+      <div class="settings-grid">
+        ${FIELDS.filter(f => f[2] === 'color').map(([k, l, t, m]) => `<label>${esc(l)}<input type="color" name="${k}" value="${esc(T.safeColor(S[k], T.DEFAULTS[k]))}"></label>`).join('')}
+      </div>
+      <p class="muted small">Elige un estilo y luego presiona <b>Guardar ajustes</b>. Abre <b>Ver mi tienda</b> para ver el resultado.</p>
+      <div class="form-actions"><button class="btn">Guardar ajustes</button></div></form>
       <form class="form card narrow" id="pw"><h3>Cambiar contraseña</h3>
         <label>Contraseña actual <input type="password" name="current" required autocomplete="current-password"></label>
         <label>Nueva contraseña <input type="password" name="p1" required minlength="8" data-strength autocomplete="new-password"></label>
@@ -413,6 +441,12 @@
         <label>Repite la nueva <input type="password" name="p2" required minlength="8" autocomplete="new-password"></label>
         <div class="form-actions"><button class="btn">Cambiar contraseña</button></div></form>`);
     strengthMeter(root);
+
+    $$('input[name=theme]').forEach(r => r.addEventListener('change', () => {
+      if (!$('#use-sug').checked) return;
+      const th = T.THEMES[T.themeKey(r.value)];
+      $('#sf').color1.value = th.c1; $('#sf').color2.value = th.c2;
+    }));
 
     $('#sf').addEventListener('submit', async e => {
       e.preventDefault();
@@ -426,6 +460,8 @@
         if (k === 'store_name' && !v) v = 'Tidy Den';
         rows.push({ k, v });
       }
+      const chosen = $('input[name=theme]:checked', f);
+      rows.push({ k: 'theme', v: T.themeKey(chosen ? chosen.value : S.theme) });
       busy(btn, true, 'Guardando…');
       const { error } = await sb.from('settings').upsert(rows);
       busy(btn, false);
