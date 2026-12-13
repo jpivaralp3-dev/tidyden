@@ -6,16 +6,20 @@
 <title>Tidy Den</title>
 <meta name="description" content="Productos seleccionados con calidad y al mejor precio.">
 <meta name="theme-color" content="#0a0a10">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/logo-64.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/logo-32.png">
+<link rel="apple-touch-icon" href="assets/img/logo-180.png">
+<meta property="og:image" content="assets/img/logo-256.png">
 <!-- Usa el último estilo visto mientras carga, para que no parpadee -->
 <script>try{var t=localStorage.getItem('td-theme');if(/^[a-z]{3,12}$/.test(t||''))document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=3">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body>
 
 <!-- Pantalla de carga -->
-<div id="loader"><div class="loader-name" id="loader-name">Cargando…</div></div>
+<div id="loader"><div class="loader-box"><img class="loader-logo" src="assets/img/logo-256.png" alt="" width="110" height="110"><div class="loader-name" id="loader-name">Cargando…</div></div></div>
 
 <div class="cursor-glow"></div>
 <div class="progress"></div>
@@ -23,7 +27,7 @@
 
 <!-- Menú -->
 <header class="nav">
-    <a href="#inicio" class="logo" data-s="store_name"></a>
+    <a href="#inicio" class="logo"><img class="logo-img" src="assets/img/logo-180.png" alt="" width="40" height="40"><span data-s="store_name"></span></a>
     <nav class="links">
         <a href="#inicio">Inicio</a>
         <a href="#destacados" id="nav-dest">Destacados</a>
@@ -105,7 +109,7 @@
 </section>
 
 <footer class="footer">
-    <span>© <span id="year"></span> <span data-s="store_name"></span>. Todos los derechos reservados.</span>
+    <span class="foot-brand"><img class="logo-img" src="assets/img/logo-64.png" alt="" width="28" height="28" loading="lazy">© <span id="year"></span> <span data-s="store_name"></span>. Todos los derechos reservados.</span>
     <a href="#inicio">Volver arriba ↑</a>
 </footer>
 
@@ -140,8 +144,8 @@
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/js/config.js?v=3"></script>
-<script src="assets/js/common.js?v=3"></script>
-<script src="assets/js/store.js?v=3"></script>
+<script src="assets/js/config.js?v=5"></script>
+<script src="assets/js/common.js?v=5"></script>
+<script src="assets/js/store.js?v=5"></script>
 </body>
 </html>
