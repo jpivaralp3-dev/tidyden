@@ -4,7 +4,7 @@
   const configured = /^https:\/\/.+\.supabase\.co\/?$/.test(cfg.SUPABASE_URL || '') && (cfg.SUPABASE_ANON_KEY || '').length > 20;
 
   const DEFAULTS = {
-    store_name: 'Mi Tienda',
+    store_name: 'Tidy Den',
     hero_title: 'Todo lo que buscas, en un solo lugar',
     hero_subtitle: 'Productos seleccionados con calidad y al mejor precio. Escríbenos y te lo apartamos.',
     currency: 'Q', whatsapp: '', instagram: '', facebook: '', tiktok: '',
