@@ -423,7 +423,7 @@
         if (t === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { errs.push(`${l} no es válido.`); continue; }
         if (t === 'color') v = T.safeColor(v, T.DEFAULTS[k]);
         if (k === 'whatsapp') v = v.replace(/\D/g, '');
-        if (k === 'store_name' && !v) v = 'Mi Tienda';
+        if (k === 'store_name' && !v) v = 'Tidy Den';
         rows.push({ k, v });
       }
       busy(btn, true, 'Guardando…');
