@@ -25,6 +25,7 @@
     S.whatsapp = '50200000000';
   }
   T.applyColors(S);
+  T.applyTheme(S);
 
   const products = rows.map(r => ({
     id: r.id, name: r.name, desc: r.description || '', cat: r.category || 'General',
