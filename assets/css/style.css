@@ -381,3 +381,16 @@ select option{background:var(--bg2)}
 [data-theme=minimal] .badge.sale{background:var(--text)}
 [data-theme=minimal] .progress{background:var(--text)}
 [data-theme=minimal] .ph{background:var(--bg2);color:#c4c4c4}
+/* ---------- Logotipo ---------- */
+.logo{display:flex;align-items:center;gap:10px}
+.logo-img{flex-shrink:0;border-radius:11px;background:#f2f1ec;object-fit:cover;box-shadow:0 4px 14px -6px #0006}
+.logo .logo-img{width:40px;height:40px;transition:transform .4s var(--ease)}
+.logo:hover .logo-img{transform:rotate(-6deg) scale(1.06)}
+.loader-box{display:flex;flex-direction:column;align-items:center;gap:18px}
+.loader-logo{width:110px;height:110px;border-radius:26px;background:#f2f1ec;box-shadow:0 20px 50px -15px #000a;animation:logoIn .7s var(--ease) both}
+@keyframes logoIn{from{opacity:0;transform:scale(.6) rotate(-10deg)}}
+.foot-brand{display:inline-flex;align-items:center;gap:10px}
+.foot-brand .logo-img{width:28px;height:28px;border-radius:8px}
+[data-theme=llamativo] .logo-img,[data-theme=llamativo] .loader-logo{border:2px solid #111;box-shadow:3px 3px 0 #111}
+[data-theme=elegante] .logo-img{border-radius:4px}
+[data-theme=elegante] .loader-logo{border-radius:6px}
