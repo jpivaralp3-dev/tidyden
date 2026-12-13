@@ -141,3 +141,36 @@ textarea{resize:vertical}
 .steps{margin:0 0 18px 20px;color:var(--text);line-height:1.6;font-size:.92rem}
 .steps li{margin-bottom:8px}
 button:disabled{opacity:.6;cursor:wait}
+
+/* ---- Selector de estilo de la tienda (Ajustes) ---- */
+h3.sub{margin-top:10px;padding-top:22px;border-top:1px solid var(--line)}
+p.small{font-size:.85rem;margin:14px 0 4px}
+.theme-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:16px}
+.form label.theme-opt{display:block;margin:0;cursor:pointer;font-weight:400}
+.theme-opt input{position:absolute;opacity:0;pointer-events:none}
+.theme-card{display:block;height:100%;padding:8px 8px 12px;border:2px solid var(--line);border-radius:14px;background:var(--panel2);transition:border-color .2s,box-shadow .2s,transform .2s}
+.theme-opt:hover .theme-card{border-color:var(--muted);transform:translateY(-2px)}
+.theme-opt input:checked+.theme-card{border-color:var(--c1);box-shadow:0 0 0 3px color-mix(in srgb,var(--c1) 30%,transparent)}
+.theme-opt input:focus-visible+.theme-card{outline:2px solid var(--c1);outline-offset:3px}
+.theme-name{display:block;margin:10px 4px 2px;font-weight:800}
+.theme-name em{font-style:normal;color:var(--c1);font-weight:600;font-size:.8rem}
+.theme-desc{display:block;margin:0 4px;font-size:.8rem;color:var(--muted);line-height:1.35}
+/* Miniatura */
+.tp{position:relative;display:flex;flex-direction:column;gap:7px;height:124px;padding:9px;border-radius:9px;overflow:hidden;background:var(--pbg);color:var(--ptext);font-family:var(--pfont)}
+.tp-nav{display:flex;align-items:center;justify-content:space-between;padding:4px 8px;border:1px solid var(--pline);border-radius:30px;font-size:.62rem}
+.tp-nav i{width:26px;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--pc1),var(--pc2))}
+.tp-h{font-size:.9rem;font-weight:800;line-height:1.05}
+.tp-btn{width:56px;height:12px;border-radius:20px;background:linear-gradient(90deg,var(--pc1),var(--pc2))}
+.tp-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:1}
+.tp-cards i{border-radius:var(--pr);background:var(--pcard);border:1px solid var(--pline)}
+.tp-moderno::before{content:"";position:absolute;width:90px;height:90px;right:-25px;top:-25px;border-radius:50%;background:var(--pc1);filter:blur(28px);opacity:.6}
+.tp-moderno>*{position:relative}
+.tp-elegante .tp-nav,.tp-elegante .tp-btn{border-radius:2px}
+.tp-elegante .tp-h{font-weight:500;font-style:italic}
+.tp-llamativo{background-image:radial-gradient(#11111122 1px,transparent 1.2px);background-size:9px 9px}
+.tp-llamativo .tp-h{font-weight:400;text-transform:uppercase;font-size:1rem}
+.tp-llamativo .tp-nav,.tp-llamativo .tp-cards i,.tp-llamativo .tp-btn{border:2px solid #111;box-shadow:2px 2px 0 #111}
+.tp-minimal .tp-btn{background:var(--pc1);border-radius:4px}
+.tp-minimal .tp-nav i{background:var(--pc1)}
+.tp-minimal .tp-cards i{border-color:transparent}
+.tp-comodo .tp-cards i{box-shadow:0 3px 8px -4px #2b262155}
