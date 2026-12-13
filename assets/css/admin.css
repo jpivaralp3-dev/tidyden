@@ -174,3 +174,9 @@ p.small{font-size:.85rem;margin:14px 0 4px}
 .tp-minimal .tp-nav i{background:var(--pc1)}
 .tp-minimal .tp-cards i{border-color:transparent}
 .tp-comodo .tp-cards i{box-shadow:0 3px 8px -4px #2b262155}
+/* ---- Logotipo ---- */
+.logo-img{flex-shrink:0;border-radius:11px;background:#f2f1ec;object-fit:cover}
+.side-logo{display:flex;align-items:center;gap:12px}
+.side-logo .logo-img{width:42px;height:42px}
+.auth-logo{display:flex;align-items:center;gap:12px}
+.auth-logo .logo-img{width:44px;height:44px}
